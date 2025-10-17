@@ -42,6 +42,8 @@ app.MapGet("/sup", () => "Hello world");
 app.MapGet("/huh", () => "Hello huh");
 app.MapGet("/hmmm", () => "sup");
 
+app.MapGet("/tesorino", () => "testorino");
+
 app.Run();
 
 record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
