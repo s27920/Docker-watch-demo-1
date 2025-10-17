@@ -1,0 +1,24 @@
+services:
+  WebApplication19:
+    image: webapp
+    build:
+      context: .
+      dockerfile: WebApplication19/Dockerfile
+      args:
+        BUILD_CONFIGURATION: Debug
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    
+    develop:
+      watch:
+        - path: ./WebApplication19
+          action: rebuild
+          target: build
+        - path: ./WebApplication19
+          action: sync
+          target: /app/publish
+          ignore:
+            - bin/
+            - obj/
